@@ -2,10 +2,10 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #1A2E44;
+  --foreground: #0C0E28;
   
-  --primary: #2563EB;
-  --secondary: #1A2E44;
+  --primary: #312ECB;
+  --secondary: #0C0E28;
   --tertiary: #D6EAF8;
   --neutral: #6B7280;
 }
@@ -20,8 +20,9 @@
   --color-neutral: var(--neutral);
   
   --font-outfit: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-headline: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {

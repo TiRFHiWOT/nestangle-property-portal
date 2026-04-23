@@ -7,6 +7,13 @@ const outfit = Outfit({
   subsets: ["latin"],
 });
 
+import { Inter } from "next/font/google";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: "Nestangle for Properties | Verify Renters Instantly",
   description: "The simplest way for property managers to verify Nestangle renters and track visitor attribution.",
@@ -22,7 +29,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} h-full antialiased font-outfit`}
+      className={`${outfit.variable} ${inter.variable} h-full antialiased font-inter`}
     >
       <body className="h-full bg-white text-secondary">
         <Toaster expand={true} position="top-center" richColors />
