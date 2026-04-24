@@ -36,7 +36,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${inter.variable} ${jetbrains.variable} h-full antialiased font-inter`}
+      className={`${outfit.variable} ${inter.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="h-full bg-white text-secondary">
         <Toaster expand={true} position="top-center" richColors />
