@@ -23,7 +23,7 @@ export default function DashboardClientWrapper() {
   const closeScannerHUD = () => setIsHUDRendered(false);
 
   return (
-    <div className={`relative flex transition-all duration-500 min-h-screen bg-white ${isHUDRendered ? "pr-[420px]" : "pr-0"}`}>
+    <div className="relative flex min-h-screen bg-white">
       <div className="flex-1 w-full py-10 px-8 md:px-12 space-y-12">
 
         {/* Header */}
