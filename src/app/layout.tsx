@@ -14,6 +14,13 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+import { JetBrains_Mono } from "next/font/google";
+
+const jetbrains = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: "Nestangle for Properties | Verify Renters Instantly",
   description: "The simplest way for property managers to verify Nestangle renters and track visitor attribution.",
@@ -29,7 +36,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${inter.variable} h-full antialiased font-inter`}
+      className={`${outfit.variable} ${inter.variable} ${jetbrains.variable} h-full antialiased font-inter`}
     >
       <body className="h-full bg-white text-secondary">
         <Toaster expand={true} position="top-center" richColors />

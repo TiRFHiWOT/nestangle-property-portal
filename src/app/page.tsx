@@ -1,120 +1,128 @@
 "use client";
 
-import { CheckCircle2, History, Download, Mail, ArrowRight } from "lucide-react";
+import { CheckCircle2, History, Download, Mail, ArrowRight, ShieldCheck, Smartphone, Zap } from "lucide-react";
 import { Logo } from "@/components/global/Logo";
 import { Footer } from "@/components/global/Footer";
 import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="h-screen flex flex-col overflow-hidden font-outfit">
-      <main className="flex-1 grid grid-cols-1 md:grid-cols-2 overflow-hidden">
-        <div className="bg-secondary text-white relative overflow-hidden flex justify-end">
-          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-[-5%] right-[-5%] w-[30%] h-[30%] bg-white/5 blur-[100px] rounded-full pointer-events-none" />
+    <div className="min-h-screen flex flex-col bg-white overflow-x-hidden font-inter selection:bg-primary selection:text-white">
+      <main className="flex-1 flex flex-col md:flex-row">
+        
+        {/* Modern Brand Showcase (Left Side) */}
+        <div className="w-full md:w-[55%] bg-[#0C0E28] relative overflow-hidden flex flex-col justify-between p-12 md:p-24 min-h-[60vh] md:min-h-screen">
+          {/* Architectural Background Elements */}
+          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.03] pointer-events-none" />
+          <div className="absolute top-[-20%] left-[-20%] w-[80%] h-[80%] bg-primary/20 blur-[160px] rounded-full animate-pulse duration-[10s]" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-indigo-500/10 blur-[140px] rounded-full" />
+          
+          <div className="relative z-10">
+             <Link href="/" className="inline-block active:scale-95 transition-transform">
+                <Logo color="white" className="h-10 w-auto" />
+             </Link>
+          </div>
 
-          <div className="w-full max-w-3xl p-8 md:p-16 lg:p-24 flex flex-col justify-center relative z-10">
-            <div className="space-y-12">
-              <Logo color="white" />
-
-              <div className="space-y-6">
-                <h1 className="text-4xl md:text-5xl lg:text-5xl font-bold leading-[1.1] tracking-tight text-white font-headline">
-                  The simplest way to verify a Nestangle renter.
+          <div className="relative z-10 space-y-12 max-w-xl">
+             <div className="space-y-6">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-black text-white/40 uppercase tracking-[0.2em] mb-4">
+                   <ShieldCheck className="w-3.5 h-3.5 text-primary" />
+                   Enterprise Proxy Verification
+                </div>
+                <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight text-white font-outfit italic">
+                   Verify. <br />Attribute. <br />Automate.
                 </h1>
-                <p className="text-white/60 text-lg md:text-xl leading-relaxed max-w-lg">
-                  No software to install. No training required. Just scan a QR code and attribution is locked in instantly.
+                <p className="text-slate-400 text-lg md:text-xl leading-relaxed font-medium">
+                   The simplest verification engine for property management teams. Scan, record, and lock-in attribution in under 3 seconds.
                 </p>
-              </div>
+             </div>
 
-              <ul className="space-y-10">
-                <li className="flex items-start gap-4 group">
-                  <div className="mt-1 bg-primary/20 p-1.5 rounded-full ring-1 ring-primary/30 transition-all group-hover:ring-primary/60">
-                    <CheckCircle2 className="w-5 h-5 text-primary" />
+             <div className="grid grid-cols-1 gap-10">
+                {[
+                  { icon: Zap, text: "Zero training required for leasing staff" },
+                  { icon: History, text: "Automated real-time attribution logging" },
+                  { icon: Smartphone, text: "Works on any device without installation" },
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-5 group">
+                    <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform group-hover:bg-primary group-hover:text-white group-hover:shadow-[0_0_20px_rgba(49,46,203,0.4)]">
+                       <item.icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-lg font-bold text-slate-300 group-hover:text-white transition-colors">{item.text}</span>
                   </div>
-                  <span className="text-lg md:text-xl font-medium text-slate-200 transition-colors group-hover:text-white">Scan a Nestangle Pass in under 3 seconds</span>
-                </li>
-                <li className="flex items-start gap-4 group">
-                  <div className="mt-1 bg-primary/20 p-1.5 rounded-full ring-1 ring-primary/30 transition-all group-hover:ring-primary/60">
-                    <History className="w-5 h-5 text-primary" />
-                  </div>
-                  <span className="text-lg md:text-xl font-medium text-slate-200 transition-colors group-hover:text-white">Automatic timestamped attribution record</span>
-                </li>
-                <li className="flex items-start gap-4 group">
-                  <div className="mt-1 bg-primary/20 p-1.5 rounded-full ring-1 ring-primary/30 transition-all group-hover:ring-primary/60">
-                    <Download className="w-5 h-5 text-primary" />
-                  </div>
-                  <span className="text-lg md:text-xl font-medium text-slate-200 transition-colors group-hover:text-white">Export your visitor log to CSV anytime</span>
-                </li>
-              </ul>
-              
-              <div className="pt-4 text-neutral font-medium">
-                Free for all properties. No credit card required.
-              </div>
-            </div>
+                ))}
+             </div>
+          </div>
+
+          <div className="relative z-10 pt-12 flex items-center gap-3">
+             <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_#10B981]" />
+             <p className="text-[11px] font-black text-slate-500 uppercase tracking-widest font-mono">Core Network Instance: v4.12-STABLE</p>
           </div>
         </div>
 
-        <div className="bg-white flex items-center justify-start p-6 md:p-16">
-          <div className="w-full max-w-2xl flex justify-center">
-            <div className="max-w-md bg-white rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.05)] p-8 md:p-12 border border-blue-100/50">
-              <div className="space-y-8">
-                <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-primary border border-blue-100 shadow-sm transition-transform hover:scale-105 duration-300">
-                  <span className="text-2xl font-black font-headline">N</span>
-                </div>
-
-                <div className="space-y-2">
-                  <h2 className="text-3xl md:text-[33px] font-bold text-secondary tracking-tight font-headline">Sign in to your property</h2>
-                  <p className="text-neutral font-medium text-lg leading-relaxed">We'll send a secure login link to your email. No password needed.</p>
+        {/* Technical Login Portal (Right Side) */}
+        <div className="w-full md:w-[45%] bg-[#F8F9FC] flex items-center justify-center p-8 md:p-24 relative overflow-hidden">
+          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.02] pointer-events-none" />
+          
+          <div className="w-full max-w-md relative z-10">
+             <div className="bg-white rounded-[40px] shadow-[0_30px_70px_rgba(0,0,0,0.06)] border border-slate-200/60 p-10 md:p-14 space-y-10 group/card transition-all hover:shadow-[0_40px_90px_rgba(49,46,203,0.08)]">
+                
+                <div className="space-y-4">
+                   <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-white shadow-xl shadow-primary/20 transition-transform group-hover/card:-rotate-6">
+                      <Mail className="w-7 h-7" />
+                   </div>
+                   <div className="space-y-1">
+                      <h2 className="text-[32px] font-black text-secondary tracking-tighter leading-tight font-outfit uppercase italic">Property Login</h2>
+                      <p className="text-slate-500 font-bold text-[14px]">Secure credential-free access portal.</p>
+                   </div>
                 </div>
 
                 <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-                  <div className="space-y-2.5">
-                    <label htmlFor="email" className="text-sm font-bold text-neutral uppercase tracking-wider font-headline">Work Email Address</label>
+                  <div className="space-y-3">
+                    <div className="flex justify-between">
+                       <label className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] font-mono">Work Identifier (Email)</label>
+                    </div>
                     <input
-                      id="email"
                       type="email"
-                      placeholder="manager@theaustonian.com"
-                      className="w-full px-5 py-4 rounded-xl border border-blue-100 focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all placeholder:text-neutral/30 text-secondary text-lg"
+                      placeholder="admin@property-node.com"
+                      className="w-full px-6 py-5 rounded-2xl bg-slate-50 border-2 border-transparent focus:border-primary/20 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all outline-none text-[15px] font-bold text-secondary placeholder:text-slate-300"
                     />
                   </div>
 
                   <button
-                    type="submit"
-                    className="w-full bg-primary hover:bg-primary/90 text-white font-bold py-5 px-6 rounded-xl flex items-center justify-center gap-3 transition-all transform active:scale-[0.98] shadow-lg shadow-primary/20"
+                    className="w-full bg-primary hover:bg-[#2522A0] text-white font-black py-5 rounded-2xl flex items-center justify-center gap-4 transition-all active:scale-[0.98] shadow-2xl shadow-primary/30 uppercase tracking-[0.1em] text-[13px] border border-white/10 group/btn"
                   >
-                    <Mail className="w-5 h-5" />
-                    Send Login Link
+                    <span>Request Access Token</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
                   </button>
                 </form>
 
-                <div className="relative pt-2">
-                  <div className="absolute inset-0 flex items-center">
-                    <span className="w-full border-t border-slate-100"></span>
-                  </div>
-                  <div className="relative flex justify-center text-xs font-bold uppercase tracking-[0.2em] text-neutral/40">
-                    <span className="bg-white px-6">OR</span>
-                  </div>
+                <div className="text-center space-y-4 relative">
+                   <div className="absolute inset-0 flex items-center opacity-10">
+                      <div className="w-full border-t border-secondary"></div>
+                   </div>
+                   <div className="relative px-4 inline-block bg-white text-[10px] font-black text-slate-300 uppercase tracking-[0.4em]">or</div>
                 </div>
 
-                <div className="text-center space-y-3">
-                  <p className="text-neutral font-medium tracking-tight">New to Nestangle for Properties?</p>
-                  <Link href="/onboarding" className="inline-flex items-center gap-2 text-primary font-bold hover:text-primary/80 transition-colors group">
-                    Create a free property account
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
+                <div className="text-center space-y-4">
+                   <p className="text-[13px] font-bold text-slate-400">Unregistered Property?</p>
+                   <Link href="/onboarding" className="inline-flex items-center gap-2 px-6 py-3 bg-slate-50 border border-slate-200 rounded-xl text-secondary font-black text-[12px] uppercase tracking-widest hover:bg-white hover:border-primary/40 hover:text-primary transition-all active:scale-95">
+                     Create Free Account
+                   </Link>
                 </div>
+             </div>
 
-                <div className="pt-6 border-t border-slate-100 flex justify-center">
-                  <p className="text-xs text-neutral/60 text-center leading-relaxed max-w-[300px]">
-                    By signing in you agree to Nestangle's <a href="#" className="underline hover:text-primary transition-colors">Terms of Service</a> and <a href="#" className="underline hover:text-primary transition-colors">Privacy Policy</a>
-                  </p>
+             <div className="mt-12 text-center space-y-4">
+                <p className="text-[11px] text-slate-400 font-bold leading-relaxed max-w-[280px] mx-auto uppercase tracking-tighter">
+                   Protocol secured by Nestangle Cloud Encryption Services. Data residencies active in US-CENTRAL-1.
+                </p>
+                <div className="flex justify-center gap-6 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                   <a href="#" className="hover:text-primary transition-colors">Audit Terms</a>
+                   <a href="#" className="hover:text-primary transition-colors">Privacy Node</a>
                 </div>
-              </div>
-            </div>
+             </div>
           </div>
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

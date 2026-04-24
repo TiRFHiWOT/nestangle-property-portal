@@ -7,7 +7,7 @@
   --primary: #312ECB;
   --secondary: #0C0E28;
   --tertiary: #D6EAF8;
-  --neutral: #6B7280;
+  --neutral: #64748B;
 }
 
 @theme inline {
@@ -21,8 +21,10 @@
   
   --font-outfit: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-headline: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-tech: var(--font-mono);
 }
 
 body {

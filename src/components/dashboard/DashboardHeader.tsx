@@ -1,6 +1,9 @@
-import { ChevronDown, Bell, Settings, LogOut, Search } from "lucide-react";
+"use client";
+
+import { ChevronDown, Bell, Settings, LogOut, Search, Command } from "lucide-react";
 import { Logo } from "@/components/global/Logo";
 import Link from "next/link";
+import { useState } from "react";
 
 interface DashboardHeaderProps {
   propertyName: string;
@@ -10,47 +13,57 @@ interface DashboardHeaderProps {
 }
 
 export function DashboardHeader({ propertyName, userName, userRole, className = "" }: DashboardHeaderProps) {
-  return (
-    <header className={`bg-white border-b border-slate-100 sticky top-0 z-50 ${className}`}>
-      <div className="max-w-[1400px] mx-auto px-6 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-8 h-full">
-          <div className="flex items-center gap-2 cursor-pointer group">
-            <span className="text-[14px] font-bold text-secondary whitespace-nowrap">{propertyName}</span>
-            <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-primary transition-colors" />
-          </div>
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
 
-          {/* Command Palette Style Search */}
-          <div className="hidden md:flex items-center gap-3 px-4 py-2 bg-slate-50 border border-slate-100 rounded-lg w-[320px] group focus-within:border-primary/30 transition-all">
-            <Search className="w-4 h-4 text-slate-400" />
+  return (
+    <header className={`bg-white/80 backdrop-blur-xl border-b border-slate-200/60 sticky top-0 z-50 h-20 flex items-center ${className}`}>
+      <div className="w-full flex items-center justify-between gap-8 px-10">
+        
+        {/* Search Command Palette - technical styling */}
+        <div className={`relative w-full max-w-md transition-all duration-300 ${isSearchFocused ? "max-w-lg" : "max-w-md"}`}>
+          <div className={`
+            absolute inset-0 bg-slate-100 rounded-2xl transition-all duration-300
+            ${isSearchFocused ? "ring-4 ring-primary/5 bg-white border-primary/20 shadow-lg" : "border-slate-200/40 bg-slate-50"}
+          `} />
+          <div className="relative flex items-center px-5 py-3 group">
+            <Search className={`w-4.5 h-4.5 transition-colors ${isSearchFocused ? "text-primary" : "text-slate-400"}`} />
             <input 
               type="text" 
-              placeholder="Search renters, passes..." 
-              className="bg-transparent border-none outline-none text-[13px] font-medium text-slate-600 placeholder:text-slate-400 w-full"
+              placeholder="Search renters, passes, or agents..." 
+              onFocus={() => setIsSearchFocused(true)}
+              onBlur={() => setIsSearchFocused(false)}
+              className="bg-transparent border-none focus:outline-none focus:ring-0 w-full px-4 text-[13px] font-bold text-secondary placeholder:text-slate-400 placeholder:font-medium"
             />
-            <div className="flex items-center gap-1 px-1.5 py-0.5 rounded border border-slate-200 bg-white text-[10px] font-bold text-slate-400">
-              <span className="text-[12px]">⌘</span>K
+            <div className={`flex items-center gap-1.5 px-2 py-1 bg-white border border-slate-200 rounded-lg shadow-sm transition-opacity ${isSearchFocused ? "opacity-0" : "opacity-100"}`}>
+               <Command className="w-3 h-3 text-slate-400" />
+               <span className="text-[10px] font-black text-slate-400">K</span>
             </div>
           </div>
         </div>
 
-
-        <div className="flex items-center gap-6 h-full">
-          <div className="flex items-center gap-5 text-[13px] font-bold">
-            <div className="flex items-center gap-1.5 whitespace-nowrap">
-               <span className="text-secondary">{userName}</span>
-               <span className="text-slate-300 font-medium">—</span>
-               <span className="text-slate-400">{userRole}</span>
-            </div>
+        {/* Global Utilities */}
+        <div className="flex items-center gap-6">
+          <div className="flex items-center gap-2 pr-6 border-r border-slate-200">
+             <button className="p-2.5 hover:bg-slate-50 rounded-xl text-slate-400 hover:text-primary transition-all relative group active:scale-90">
+                <Bell className="w-5 h-5" />
+                <div className="absolute top-2.5 right-2.5 w-2 h-2 bg-rose-500 rounded-full border-2 border-white" />
+             </button>
+             <button className="p-2.5 hover:bg-slate-50 rounded-xl text-slate-400 hover:text-primary transition-all active:scale-90">
+                <Settings className="w-5 h-5" />
+             </button>
           </div>
-          <div className="flex items-center gap-3 border-l border-slate-100 pl-6 h-8">
-            <button className="text-slate-400 hover:text-primary transition-colors p-1.5 hover:bg-slate-50 rounded-lg relative">
-              <Bell className="w-5 h-5" />
-              <div className="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full border-2 border-white" />
-            </button>
-            <button className="text-slate-400 hover:text-primary transition-colors p-1.5 hover:bg-slate-50 rounded-lg"><Settings className="w-5 h-5" /></button>
-            <div className="w-9 h-9 rounded-full bg-[#F0F3FF] flex items-center justify-center text-primary font-bold text-[13px] border border-primary/10 shadow-sm cursor-pointer hover:scale-105 transition-transform">
-              {userName.split(' ').map(n => n[0]).join('')}
-            </div>
+
+          <div className="flex items-center gap-4">
+             <div className="text-right hidden sm:block">
+                <p className="text-[12px] font-black text-secondary tracking-tight">{userName}</p>
+                <div className="flex items-center justify-end gap-1.5 mt-0.5">
+                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                   <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest font-mono">Connected</span>
+                </div>
+             </div>
+             <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-secondary hover:border-primary/40 hover:bg-white transition-all active:scale-90 group overflow-hidden shadow-sm">
+                <span className="text-[12px] font-black text-primary uppercase">{userName.split(' ')[0][0]}{userName.split(' ')[1]?.[0]}</span>
+             </div>
           </div>
         </div>
       </div>

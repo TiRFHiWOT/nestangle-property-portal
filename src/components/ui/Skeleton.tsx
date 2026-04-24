@@ -1,5 +1,5 @@
 export function Skeleton({ className }: { className?: string }) {
   return (
-    <div className={`animate-pulse bg-slate-200/60 rounded-md ${className}`} />
+    <div className={`animate-pulse bg-white/5 rounded-md ${className}`} />
   );
 }

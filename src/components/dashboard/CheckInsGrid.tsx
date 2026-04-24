@@ -1,150 +1,126 @@
-import { Filter, MoreHorizontal, User, Calendar, ExternalLink } from "lucide-react";
+"use client";
+
+import { Activity, MoreHorizontal, User, Calendar, ExternalLink, Hash, Clock, ArrowRight, ChevronRight } from "lucide-react";
 import { Skeleton } from "@/components/ui/Skeleton";
 
 interface CheckIn {
   id: string;
   time: string;
+  passId: string;
   name: string;
   locator: string;
   status: "Touring" | "Completed" | "Application" | "Canceled";
   statusColor: string;
-  badge?: string;
+  journey: number[];
 }
 
 const checkins: CheckIn[] = [
-  { id: "1", time: "2:47 PM", name: "Sarah Miller", locator: "Austin Urban Flats", status: "Touring", statusColor: "bg-blue-50 text-blue-700 border-blue-100" },
-  { id: "2", time: "1:15 PM", name: "DeShawn Williams", locator: "ATX Locators", status: "Completed", statusColor: "bg-emerald-50 text-emerald-700 border-emerald-100", badge: "2" },
-  { id: "3", time: "11:32 AM", name: "Priya Patel", locator: "Smart City Locating", status: "Application", statusColor: "bg-indigo-50 text-indigo-700 border-indigo-100" },
-  { id: "4", time: "10:15 AM", name: "Michael Chen", locator: "Central City Realty", status: "Canceled", statusColor: "bg-slate-50 text-slate-600 border-slate-100" },
+  { id: "1", time: "14:47:02", passId: "NP-88392X", name: "Sarah Miller", locator: "Austin Urban Flats", status: "Touring", statusColor: "text-blue-600 bg-blue-50 border-blue-100", journey: [10, 30, 25, 45, 60, 55, 80] },
+  { id: "2", time: "13:15:44", passId: "NP-12231Z", name: "DeShawn Williams", locator: "ATX Locators", status: "Completed", statusColor: "text-emerald-600 bg-emerald-50 border-emerald-100", journey: [20, 40, 35, 70, 75, 90, 100] },
+  { id: "3", time: "11:32:19", passId: "NP-09483M", name: "Priya Patel", locator: "Smart City Locating", status: "Application", statusColor: "text-indigo-600 bg-indigo-50 border-indigo-100", journey: [5, 10, 15, 30, 45, 40, 50] },
+  { id: "4", time: "10:15:33", passId: "NP-ERROR_C", name: "Michael Chen", locator: "Central City Realty", status: "Canceled", statusColor: "text-slate-500 bg-slate-50 border-slate-200", journey: [10, 20, 15, 25, 10, 5, 0] },
 ];
 
 export function CheckInsGrid({ onRowClick, loading }: { onRowClick: (id: string) => void, loading?: boolean }) {
   if (loading) {
     return (
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_2px_15px_rgba(0,0,0,0.02)] overflow-hidden">
-        <div className="px-6 py-5 border-b border-slate-50 flex justify-between items-center">
-          <Skeleton className="w-32 h-6" />
-          <Skeleton className="w-20 h-8 rounded-lg" />
+      <div className="bg-white rounded-[32px] border border-slate-200/60 overflow-hidden shadow-sm">
+        <div className="px-8 py-6 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+          <Skeleton className="w-48 h-6 bg-slate-200/60" />
+          <Skeleton className="w-24 h-8 rounded-xl bg-slate-200/60" />
         </div>
-        <div className="p-0">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="px-6 py-4 flex items-center justify-between border-b border-slate-50">
-              <div className="flex items-center gap-4">
-                <Skeleton className="w-8 h-8 rounded-full" />
-                <div className="space-y-2">
-                  <Skeleton className="w-24 h-4" />
-                  <Skeleton className="w-16 h-3" />
-                </div>
-              </div>
-              <div className="flex gap-4">
-                <Skeleton className="w-20 h-6 rounded-full" />
-                <Skeleton className="w-12 h-6 rounded-full" />
-              </div>
-            </div>
+        <div className="p-6 space-y-3">
+          {[1, 2, 3, 4, 5].map((i) => (
+            <Skeleton key={i} className="w-full h-16 rounded-2xl bg-slate-200/60" />
           ))}
         </div>
       </div>
     );
   }
+
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_2px_15px_rgba(0,0,0,0.02)] overflow-hidden">
-      <div className="px-6 py-5 border-b border-slate-50 flex justify-between items-center">
+    <div className="bg-white rounded-[32px] border border-slate-200/60 overflow-hidden relative group/grid shadow-sm transition-all hover:shadow-2xl hover:shadow-slate-200/40">
+      
+      <div className="px-8 py-6 border-b border-slate-100 bg-slate-50 flex justify-between items-center relative z-10">
         <div className="flex items-center gap-3">
-          <h2 className="text-base font-bold text-secondary">Today's Check-Ins</h2>
-          <span className="px-2 py-0.5 rounded-md bg-slate-100 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-            {checkins.length} Total
-          </span>
+           <div className="p-2 bg-primary/5 rounded-lg border border-primary/10 text-primary">
+              <Activity className="w-4 h-4" />
+           </div>
+           <div>
+              <h3 className="text-[15px] font-black text-secondary uppercase tracking-tight italic font-outfit">Verification Stream</h3>
+              <p className="text-[10px] font-black text-slate-400 uppercase tracking-tighter font-mono">Status: ACTIVE · Buffer: 0ms</p>
+           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <button className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 text-[12px] font-bold text-slate-600 hover:bg-slate-50 transition-colors">
-            <Filter className="w-3.5 h-3.5" />
-            Filter
-          </button>
-        </div>
+        <button className="px-5 py-2.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-black text-slate-400 hover:text-secondary uppercase tracking-widest transition-all active:scale-95 shadow-sm">
+           Full System Audit
+        </button>
       </div>
-      
-      <div className="overflow-x-auto">
-        <table className="w-full text-left">
-          <thead>
-            <tr className="bg-slate-50/50 border-b border-slate-50">
-              <th className="px-6 py-3 text-[11px] font-black text-slate-400 tracking-[0.05em] uppercase">Time</th>
-              <th className="px-6 py-3 text-[11px] font-black text-slate-400 tracking-[0.05em] uppercase">Renter</th>
-              <th className="px-6 py-3 text-[11px] font-black text-slate-400 tracking-[0.05em] uppercase">Locator</th>
-              <th className="px-6 py-3 text-[11px] font-black text-slate-400 tracking-[0.05em] uppercase">Status</th>
-              <th className="px-6 py-3 text-[11px] font-black text-slate-400 tracking-[0.05em] uppercase text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-50">
-            {checkins.map((row) => (
-              <tr 
-                key={row.id} 
-                onClick={() => onRowClick(row.id)}
-                className="hover:bg-slate-50/80 transition-all cursor-pointer group active:scale-[0.995]"
-              >
-                <td className="px-6 py-3.5 whitespace-nowrap">
-                   <div className="flex items-center gap-2">
-                      <Calendar className="w-3.5 h-3.5 text-slate-300" />
-                      <span className="text-[13px] text-slate-500 font-medium">{row.time}</span>
+
+      <div className="p-6 space-y-3 relative z-10">
+        {checkins.map((row) => (
+          <div 
+            key={row.id}
+            onClick={() => onRowClick(row.id)}
+            className="group flex items-center justify-between p-4 bg-slate-50 border border-transparent rounded-2xl hover:bg-white hover:border-primary/20 hover:shadow-lg hover:shadow-slate-200/60 transition-all cursor-pointer active:scale-[0.99] relative overflow-hidden"
+          >
+             <div className="flex items-center gap-6 flex-1">
+                {/* Monospace Timestamp */}
+                <div className="flex items-center gap-3 w-28 shrink-0">
+                  <Clock className="w-3.5 h-3.5 text-slate-300" />
+                  <span className="text-[11px] font-mono font-bold text-slate-400 group-hover:text-primary transition-colors">{row.time}</span>
+                </div>
+
+                {/* Name & ID */}
+                <div className="w-48 shrink-0">
+                  <p className="text-[14px] font-black text-secondary group-hover:text-primary transition-colors uppercase italic font-outfit">{row.name}</p>
+                  <div className="flex items-center gap-1.5 mt-0.5">
+                    <span className="text-[10px] font-mono font-black text-slate-400 uppercase tracking-tighter">{row.passId}</span>
+                  </div>
+                </div>
+
+                {/* Mini Journey Sparkline */}
+                <div className="hidden md:flex items-center gap-4 flex-1 max-w-[200px]">
+                   <span className="text-[9px] font-black text-slate-400 uppercase tracking-[0.1em] shrink-0">T-Path</span>
+                   <div className="w-full h-8 overflow-hidden rounded-lg bg-white border border-slate-200 flex items-end px-1 gap-0.5 pb-1 shadow-inner">
+                      {row.journey.map((val, idx) => (
+                        <div 
+                          key={idx} 
+                          className="flex-1 bg-primary transition-all rounded-t-[1px] opacity-20 group-hover:opacity-60" 
+                          style={{ height: `${val}%` }} 
+                        />
+                      ))}
                    </div>
-                </td>
-                <td className="px-6 py-3.5">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-[11px] font-bold text-slate-500 border border-white shadow-sm overflow-hidden group-hover:border-primary/20 transition-colors">
-                      {row.name.split(' ').map(n => n[0]).join('')}
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="text-[13px] font-bold text-secondary flex items-center gap-1.5">
-                        {row.name}
-                        {row.badge && (
-                          <span className="flex items-center justify-center min-w-4 px-1 h-4 rounded bg-rose-50 text-[9px] font-bold text-rose-600 border border-rose-100">
-                            {row.badge}
-                          </span>
-                        )}
-                      </span>
-                    </div>
-                  </div>
-                </td>
-                <td className="px-6 py-3.5">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[13px] text-slate-600 font-semibold truncate max-w-[150px]">{row.locator}</span>
-                  </div>
-                </td>
-                <td className="px-6 py-3.5">
-                  <span className={`inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold border ${row.statusColor} items-center gap-1.5`}>
-                    <div className={`w-1.5 h-1.5 rounded-full ${row.statusColor.split(' ')[1].replace('text-', 'bg-')}`} />
-                    {row.status}
-                  </span>
-                </td>
-                <td className="px-6 py-3.5 text-right">
-                  <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button className="p-1.5 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 text-slate-400 hover:text-primary transition-all">
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </button>
-                    <button className="p-1.5 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 text-slate-400 hover:text-primary transition-all">
-                      <MoreHorizontal className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                </div>
+             </div>
+
+             <div className="flex items-center gap-6">
+                {/* Locator - Tech Styling */}
+                <div className="hidden xl:block text-right">
+                   <p className="text-[11px] font-black text-secondary uppercase tracking-wider">{row.locator}</p>
+                   <p className="text-[9px] font-bold text-slate-400 mt-0.5">Nestangle Node Partner</p>
+                </div>
+
+                {/* Status Badge */}
+                <div className={`px-4 py-2 rounded-xl border text-[10px] font-black uppercase tracking-wider shadow-sm ${row.statusColor}`}>
+                  {row.status}
+                </div>
+
+                <div className="p-2 text-slate-300 group-hover:text-primary transition-all">
+                  <ChevronRight className="w-5 h-5" />
+                </div>
+             </div>
+
+             {/* Row Inner Glow Accent */}
+             <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+          </div>
+        ))}
       </div>
-      
-      {checkins.length === 0 && (
-        <div className="py-20 text-center flex flex-col items-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-slate-50 flex items-center justify-center">
-            <User className="w-8 h-8 text-slate-200" />
-          </div>
-          <div className="space-y-1">
-            <h3 className="text-[15px] font-bold text-secondary">No visitors yet</h3>
-            <p className="text-[13px] text-slate-400">Welcome your first guest by scanning their pass.</p>
-          </div>
-          <button className="mt-2 px-4 py-2 bg-primary text-white text-[13px] font-bold rounded-xl shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
-            Scan First Pass
-          </button>
-        </div>
-      )}
+
+      <div className="px-8 py-6 bg-slate-50 border-t border-slate-100 flex justify-center">
+         <button className="flex items-center gap-3 text-[11px] font-black text-slate-400 hover:text-secondary uppercase tracking-[0.2em] transition-all group">
+            Load Historical Verification Records <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+         </button>
+      </div>
     </div>
   );
 }
