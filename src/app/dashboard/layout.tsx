@@ -14,22 +14,22 @@ export default function DashboardLayout({
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC] flex font-outfit text-secondary antialiased">
-      {/* Sidebar - Fixed */}
+    <div className="min-h-screen bg-[#F8F9FC] font-outfit text-secondary antialiased">
+      {/* Sidebar - Fixed positioned in Sidebar.tsx */}
       <Sidebar 
         propertyName={user.propertyName}
         userName={user.userName}
         userRole={user.userRole}
       />
 
-      {/* Main Content Area */}
-      <div className="flex-1 flex flex-col ml-[280px]">
+      {/* Main Content Area - Shifted to avoid Sidebar fixed overlay */}
+      <div className="flex flex-col pl-[330px] w-full">
         <DashboardHeader 
           propertyName={user.propertyName}
           userName={user.userName}
           userRole={user.userRole}
         />
-        <main className="flex-1 overflow-y-auto">
+        <main className="flex-1 w-full">
           {children}
         </main>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Users, Ticket, AlertCircle, ArrowUpRight, ArrowDownRight, Activity } from "lucide-react";
+import { Users, Ticket, AlertCircle, ArrowUpRight, ArrowDownRight, Activity, ShieldAlert } from "lucide-react";
 import { Skeleton } from "@/components/ui/Skeleton";
 
 interface StatItem {
@@ -16,30 +16,30 @@ interface StatItem {
 export function StatBento({ loading }: { loading?: boolean }) {
   const stats: StatItem[] = [
     { 
-      label: "Live Traffic", 
-      value: "142", 
-      desc: "Visitors active in portal", 
+      label: "TODAY'S VISITORS", 
+      value: "3", 
+      desc: "Nestangle renters checked in", 
       trend: "up", 
       trendValue: "+12.5%", 
-      icon: Activity,
+      icon: Users,
       color: "text-primary bg-primary/5 border-primary/10"
     },
     { 
-      label: "Pass Throughput", 
-      value: "89", 
-      desc: "Verified scans today", 
+      label: "UNIQUE LOCATORS", 
+      value: "3", 
+      desc: "Different locators represented", 
       trend: "up", 
       trendValue: "+18.2%", 
-      icon: Ticket,
+      icon: Activity,
       color: "text-emerald-600 bg-emerald-500/5 border-emerald-500/10"
     },
     { 
-      label: "Pending Load", 
-      value: "24", 
-      desc: "Queued for verification", 
+      label: "DUPLICATE ATTEMPTS", 
+      value: "0", 
+      desc: "No attribution conflicts today", 
       trend: "down", 
       trendValue: "-4.1%", 
-      icon: AlertCircle,
+      icon: ShieldAlert,
       color: "text-amber-600 bg-amber-500/5 border-amber-500/10"
     },
   ];
@@ -65,15 +65,14 @@ export function StatBento({ loading }: { loading?: boolean }) {
       {stats.map((stat, i) => (
         <div 
           key={i} 
-          className="bg-white p-8 rounded-[32px] border border-slate-200/60 relative overflow-hidden group hover:border-primary/40 hover:shadow-2xl hover:shadow-slate-200/40 transition-all duration-500 cursor-default active:scale-[0.98]"
+          className="bg-white p-8 rounded-[32px] border border-slate-200/60 relative overflow-hidden group cursor-default"
         >
           {/* Bento Glow Overlay */}
           <div className="absolute inset-0 bg-slate-50/50 pointer-events-none" />
-          <div className="absolute -top-24 -right-24 w-48 h-48 bg-primary/5 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
           
           <div className="relative z-10 flex flex-col gap-6">
             <div className="flex justify-between items-start">
-              <div className={`p-4 rounded-2xl ${stat.color} border group-hover:scale-110 transition-transform shadow-sm`}>
+              <div className={`p-4 rounded-2xl ${stat.color} border shadow-sm`}>
                 <stat.icon className="w-6 h-6" />
               </div>
               <div className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider ${stat.trend === "up" ? "text-emerald-600 bg-emerald-500/5 border border-emerald-500/20" : "text-amber-600 bg-amber-500/5 border border-amber-500/20"}`}>
@@ -84,15 +83,12 @@ export function StatBento({ loading }: { loading?: boolean }) {
 
             <div className="space-y-1">
               <div className="flex items-baseline gap-2">
-                <p className="text-4xl font-black text-secondary tracking-tighter leading-none italic font-outfit uppercase">{stat.value}</p>
+                <p className="text-4xl font-black text-secondary tracking-tighter leading-none font-outfit uppercase">{stat.value}</p>
                 <p className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em]">{stat.label}</p>
               </div>
-              <p className="text-[13px] font-bold text-slate-500 group-hover:text-secondary transition-colors">{stat.desc}</p>
+              <p className="text-[13px] font-bold text-slate-500">{stat.desc}</p>
             </div>
           </div>
-          
-          {/* Scan Line Accent */}
-          <div className="absolute bottom-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-primary/20 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-700" />
         </div>
       ))}
     </div>
