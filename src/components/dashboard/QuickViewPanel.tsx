@@ -10,7 +10,7 @@ export function QuickViewPanel({ checkInId, onClose }: QuickViewPanelProps) {
   if (!checkInId) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10">
+    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 md:p-10">
       {/* Backdrop */}
       <div 
         className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-300"

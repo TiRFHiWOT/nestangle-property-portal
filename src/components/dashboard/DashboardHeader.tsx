@@ -17,7 +17,7 @@ export function DashboardHeader({ propertyName, userName, userRole, className = 
   const [isSearchFocused, setIsSearchFocused] = useState(false);
 
   return (
-    <header className={`bg-white/80 backdrop-blur-xl border-b border-slate-200/60 sticky top-0 z-50 h-20 flex items-center ${className}`}>
+    <div className={`h-20 flex items-center ${className}`}>
       <div className="w-full flex items-center justify-between gap-4 md:gap-8 px-6 md:px-10">
         
         {/* Mobile Menu Toggle */}
@@ -76,6 +76,6 @@ export function DashboardHeader({ propertyName, userName, userRole, className = 
           </div>
         </div>
       </div>
-    </header>
+    </div>
   );
 }

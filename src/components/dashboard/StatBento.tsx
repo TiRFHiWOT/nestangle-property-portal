@@ -72,7 +72,7 @@ export function StatBento({ loading }: { loading?: boolean }) {
           
           <div className="relative z-10 flex flex-col gap-6">
             <div className="flex justify-between items-start">
-              <div className={`p-4 rounded-2xl ${stat.color} border shadow-sm`}>
+              <div className={`p-4 rounded-2xl ${stat.color} border`}>
                 <stat.icon className="w-6 h-6" />
               </div>
               <div className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider ${stat.trend === "up" ? "text-emerald-600 bg-emerald-500/5 border border-emerald-500/20" : "text-amber-600 bg-amber-500/5 border border-amber-500/20"}`}>

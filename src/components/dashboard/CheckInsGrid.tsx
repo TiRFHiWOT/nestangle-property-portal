@@ -21,7 +21,7 @@ const checkins: CheckIn[] = [
 export function CheckInsGrid({ onRowClick, loading }: { onRowClick: (id: string) => void, loading?: boolean }) {
   if (loading) {
     return (
-      <div className="bg-white rounded-[32px] border border-slate-200/60 overflow-hidden shadow-sm">
+      <div className="bg-white rounded-[32px] border border-slate-200/60 overflow-hidden">
         <div className="px-8 py-6 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
           <Skeleton className="w-48 h-6 bg-slate-200/60" />
           <Skeleton className="w-24 h-8 rounded-xl bg-slate-200/60" />
@@ -36,7 +36,7 @@ export function CheckInsGrid({ onRowClick, loading }: { onRowClick: (id: string)
   }
 
   return (
-    <div className="bg-white rounded-[32px] border border-slate-200/60 overflow-hidden relative shadow-sm h-full">
+    <div className="bg-white rounded-[32px] border border-slate-200/60 overflow-hidden relative h-full">
       
       <div className="px-8 py-6 border-b border-slate-100 bg-slate-50 flex justify-between items-center relative z-10">
         <div className="flex items-center gap-3">
@@ -87,7 +87,7 @@ export function CheckInsGrid({ onRowClick, loading }: { onRowClick: (id: string)
                     </div>
 
                     <div className="w-32 flex justify-center">
-                      <div className={`px-4 py-2 rounded-xl border text-[10px] font-black uppercase tracking-wider shadow-sm ${row.statusColor}`}>
+                      <div className={`px-4 py-2 rounded-xl border text-[10px] font-black uppercase tracking-wider ${row.statusColor}`}>
                         {row.status}
                       </div>
                     </div>

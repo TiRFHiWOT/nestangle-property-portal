@@ -11,7 +11,6 @@ export default function DashboardLayout({
 }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  // Mock user data
   const user = {
     propertyName: "The Domain at Mueller",
     userName: "Marcus Rivera",
@@ -20,8 +19,7 @@ export default function DashboardLayout({
 
   return (
     <div className="min-h-screen bg-[#F8F9FC] font-outfit text-secondary antialiased flex">
-      {/* Sidebar - Now handles its own responsive visibility based on isOpen */}
-      <Sidebar 
+      <Sidebar
         propertyName={user.propertyName}
         userName={user.userName}
         userRole={user.userRole}
@@ -29,15 +27,19 @@ export default function DashboardLayout({
         onClose={() => setIsSidebarOpen(false)}
       />
 
-      {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 transition-all duration-300 xl:pl-[330px]">
-        <DashboardHeader 
-          propertyName={user.propertyName}
-          userName={user.userName}
-          userRole={user.userRole}
-          onMenuClick={() => setIsSidebarOpen(true)}
-        />
-        <main className="flex-1 w-full relative z-0">
+      <div className="flex-1 flex flex-col min-w-0 transition-all duration-300 xl:pl-[330px] bg-white">
+        <div className="w-full bg-white/80 backdrop-blur-xl border-b border-slate-200/60 sticky top-0 z-50 max-w-[1500px] mx-auto">
+          <div className="">
+            <DashboardHeader
+              propertyName={user.propertyName}
+              userName={user.userName}
+              userRole={user.userRole}
+              onMenuClick={() => setIsSidebarOpen(true)}
+            />
+          </div>
+        </div>
+
+        <main className="flex-1 w-full max-w-[1500px] mx-auto relative z-0">
           {children}
         </main>
       </div>

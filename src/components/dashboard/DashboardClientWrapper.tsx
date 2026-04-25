@@ -34,7 +34,7 @@ export default function DashboardClientWrapper() {
           </div>
 
           <div className="flex items-center gap-4">
-            <button className="flex items-center gap-2.5 px-6 py-3 bg-white border border-slate-200 rounded-2xl text-[12px] font-bold text-slate-600 shadow-sm">
+            <button className="flex items-center gap-2.5 px-6 py-3 bg-white border border-slate-200 rounded-2xl text-[12px] font-bold text-slate-600">
               <Download className="w-4 h-4" />
               Export Today's Log
             </button>
@@ -47,7 +47,7 @@ export default function DashboardClientWrapper() {
         {/* Action Row: Macro Card & Sidebar Components */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* V2 Macro Action Card - Bento Pane */}
-          <div className="lg:col-span-6 bg-slate-50 rounded-[40px] border border-slate-200/60 p-10 text-center space-y-8 relative overflow-hidden group/card shadow-sm h-full flex flex-col justify-center">
+          <div className="lg:col-span-6 bg-slate-50 rounded-[40px] border border-slate-200/60 p-10 text-center space-y-8 relative overflow-hidden group/card h-full flex flex-col justify-center">
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] pointer-events-none" />
 
             <div className="relative z-10 space-y-8">
@@ -131,7 +131,7 @@ export default function DashboardClientWrapper() {
             <CheckInsGrid loading={isLoading} onRowClick={(id) => setSelectedVisitId(id)} />
           </div>
           <div className="lg:col-span-4">
-            <div className="bg-white rounded-[32px] p-10 border border-slate-200/60 space-y-10 shadow-sm h-full flex flex-col justify-center">
+            <div className="bg-white rounded-[32px] p-10 border border-slate-200/60 space-y-10 h-full flex flex-col justify-center">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-slate-50 rounded-lg flex items-center justify-center border border-slate-200">
                   <Info className="w-4 h-4 text-slate-400" />

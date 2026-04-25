@@ -74,7 +74,7 @@ export default function VisitHistoryPage() {
   ];
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto px-8 py-10 space-y-8">
+    <div className="w-full mx-auto px-8 py-10 space-y-8">
       {/* Header */}
       <div className="space-y-1">
         <h1 className="text-[32px] font-bold text-secondary tracking-tight">Visit History</h1>
@@ -82,7 +82,7 @@ export default function VisitHistoryPage() {
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white rounded-3xl border border-slate-100 p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2 px-4 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-xs font-bold text-slate-600 cursor-pointer hover:bg-slate-100 transition-colors">
             <Calendar className="w-4 h-4 text-slate-400" />
@@ -117,44 +117,44 @@ export default function VisitHistoryPage() {
       </div>
 
       {/* Table Section */}
-      <div className="bg-white rounded-[32px] border border-slate-100 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-[32px] border border-slate-100 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="bg-slate-50/50 border-b border-slate-50">
-                <th className="px-8 py-5 text-[11px] font-extrabold text-slate-400 tracking-widest uppercase">Date/Time</th>
-                <th className="px-8 py-5 text-[11px] font-extrabold text-slate-400 tracking-widest uppercase">Renter Name</th>
-                <th className="px-8 py-5 text-[11px] font-extrabold text-slate-400 tracking-widest uppercase">Locator</th>
-                <th className="px-8 py-5 text-[11px] font-extrabold text-slate-400 tracking-widest uppercase">Brokerage</th>
-                <th className="px-8 py-5 text-[11px] font-extrabold text-slate-400 tracking-widest uppercase">Pass ID</th>
-                <th className="px-8 py-5 text-[11px] font-extrabold text-slate-400 tracking-widest uppercase">Status</th>
-                <th className="px-8 py-5 text-[11px] font-extrabold text-slate-400 tracking-widest uppercase">Notes</th>
+              <tr className="bg-white border-b border-slate-100">
+                <th className="px-8 py-3.5 text-[10px] font-black text-slate-400 tracking-widest uppercase">Date/Time</th>
+                <th className="px-8 py-3.5 text-[10px] font-black text-slate-400 tracking-widest uppercase">Renter Name</th>
+                <th className="px-8 py-3.5 text-[10px] font-black text-slate-400 tracking-widest uppercase">Locator</th>
+                <th className="px-8 py-3.5 text-[10px] font-black text-slate-400 tracking-widest uppercase">Brokerage</th>
+                <th className="px-8 py-3.5 text-[10px] font-black text-slate-400 tracking-widest uppercase">Pass ID</th>
+                <th className="px-8 py-3.5 text-[10px] font-black text-slate-400 tracking-widest uppercase">Status</th>
+                <th className="px-8 py-3.5 text-[10px] font-black text-slate-400 tracking-widest uppercase">Notes</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50 font-outfit">
+            <tbody className="font-outfit divide-y divide-slate-50">
               {data.map((row, i) => (
-                <tr key={i} className="hover:bg-slate-50/30 transition-colors group">
-                  <td className="px-8 py-6">
+                <tr key={i} className="hover:bg-primary/5 transition-colors group even:bg-slate-50/40">
+                  <td className="px-8 py-2.5">
                     <div className="space-y-0.5">
                       <p className="text-sm font-bold text-secondary">{row.date}</p>
-                      <p className="text-[11px] font-bold text-slate-400 uppercase">{row.time}</p>
+                      <p className="text-[10px] font-black text-slate-400 uppercase">{row.time}</p>
                     </div>
                   </td>
-                  <td className="px-8 py-6 text-sm font-bold text-secondary">{row.renterName}</td>
-                  <td className="px-8 py-6 text-sm font-semibold text-slate-500">{row.locator}</td>
-                  <td className="px-8 py-6 text-sm font-semibold text-slate-400">{row.brokerage}</td>
-                  <td className="px-8 py-6 text-xs font-bold text-slate-400 font-mono tracking-tight">{row.passId}</td>
-                  <td className="px-8 py-6">
+                  <td className="px-8 py-2.5 text-sm font-bold text-secondary">{row.renterName}</td>
+                  <td className="px-8 py-2.5 text-sm font-semibold text-slate-500">{row.locator}</td>
+                  <td className="px-8 py-2.5 text-sm font-semibold text-slate-400">{row.brokerage}</td>
+                  <td className="px-8 py-2.5 text-xs font-bold text-slate-400 font-mono tracking-tight">{row.passId}</td>
+                  <td className="px-8 py-2.5">
                     <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black border tracking-wider ${row.statusColor}`}>
-                      <span className="w-1.5 h-1.5 rounded-full bg-current mr-2 opacity-60" />
+                      <span className="w-1 h-1 rounded-full bg-current mr-2 opacity-60" />
                       {row.status}
                     </span>
                   </td>
-                  <td className="px-8 py-6">
+                  <td className="px-8 py-2.5">
                     {row.notes === "--" ? (
                       <span className="text-slate-300 text-sm">{row.notes}</span>
                     ) : (
-                      <span className={`px-2 py-1 rounded-md text-[10px] font-black border ${row.notesColor}`}>
+                      <span className={`px-2 py-0.5 rounded-md text-[10px] font-black border ${row.notesColor}`}>
                         🚩 {row.notes}
                       </span>
                     )}
