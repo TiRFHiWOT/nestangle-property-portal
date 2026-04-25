@@ -11,27 +11,29 @@ const roles = ["Property Mgr", "Regional Mgr", "Leasing Dir"];
 
 export function RoleSelector({ control }: RoleSelectorProps) {
   return (
-    <div className="flex flex-col gap-5">
-      <label className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] font-mono">Your Role</label>
+    <div className="flex flex-col gap-4">
+      <label className="text-[11px] font-bold text-slate-500 tracking-[0.1em]">Your role</label>
       <Controller
         name="role"
         control={control}
         render={({ field }) => (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {roles.map((role) => (
               <label
                 key={role}
-                className={`flex items-center gap-3 px-4 py-4 border rounded-xl cursor-pointer transition-all group active:scale-[0.98] ${
-                  field.value === role ? "border-primary bg-primary/5" : "border-slate-100"
+                className={`flex items-center gap-3 px-6 py-4 border rounded-2xl cursor-pointer transition-all active:scale-[0.98] ${
+                  field.value === role 
+                    ? "border-primary bg-primary/5 shadow-sm" 
+                    : "border-gray-200 bg-slate-50 hover:bg-white hover:border-primary/20"
                 }`}
               >
                 <div
-                  className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
-                    field.value === role ? "border-primary" : "border-slate-200 group-hover:border-primary"
+                  className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all shrink-0 ${
+                    field.value === role ? "border-primary bg-white shadow-inner" : "border-slate-300"
                   }`}
                 >
                   <div
-                    className={`w-2.5 h-2.5 rounded-full bg-primary transition-transform ${
+                    className={`w-2 h-2 rounded-full bg-primary transition-transform ${
                       field.value === role ? "scale-100" : "scale-0"
                     }`}
                   />
@@ -42,7 +44,7 @@ export function RoleSelector({ control }: RoleSelectorProps) {
                   checked={field.value === role}
                   onChange={() => field.onChange(role)}
                 />
-                <span className={`font-bold text-[14px] uppercase tracking-tight transition-colors ${field.value === role ? "text-primary" : "text-secondary"}`}>
+                <span className={`font-bold text-[13px] transition-colors ${field.value === role ? "text-primary" : "text-secondary"}`}>
                   {role}
                 </span>
               </label>

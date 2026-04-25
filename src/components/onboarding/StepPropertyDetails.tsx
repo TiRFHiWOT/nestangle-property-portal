@@ -53,7 +53,7 @@ export const StepPropertyDetails = ({ register, errors }: StepPropertyDetailsPro
         </div>
 
         <div className="space-y-2">
-          <label className="text-[11px] font-bold text-slate-500 tracking-[0.1em] uppercase">Management Company (Optional)</label>
+          <label className="text-[11px] font-bold text-slate-500 tracking-[0.1em]">Management Company (Optional)</label>
           <input
             {...register("managementCompany")}
             className="w-full px-6 py-4 rounded-2xl bg-slate-50 border border-gray-200 focus:border-primary/20 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all outline-none text-[14px] font-medium text-secondary"

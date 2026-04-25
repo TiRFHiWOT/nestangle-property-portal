@@ -16,7 +16,6 @@ import {
 import { Logo } from "@/components/global/Logo";
 import Link from "next/link";
 
-import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
 import { toast } from "sonner";
 import { useEffect } from "react";
 
@@ -37,12 +36,6 @@ export default function VerificationSuccessPage() {
 
   return (
     <div className="min-h-screen bg-[#F8F9FC] flex flex-col font-outfit text-secondary antialiased">
-      <DashboardHeader 
-        propertyName="The Domain at Mueller" 
-        userName="Marcus Rivera" 
-        userRole="Leasing Agent" 
-      />
-
       <main className="flex-1 w-full max-w-[1400px] mx-auto px-6 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           

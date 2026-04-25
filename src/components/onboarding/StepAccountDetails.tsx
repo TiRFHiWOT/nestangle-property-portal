@@ -16,18 +16,20 @@ export const StepAccountDetails = ({ register, errors, control }: StepAccountDet
       <div className="space-y-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
-            <label className="text-[11px] font-bold text-slate-500 tracking-[0.1em] uppercase">Full Name</label>
+            <label className="text-[11px] font-bold text-slate-500 tracking-[0.1em]">Full name</label>
             <input
               {...register("fullName")}
-              className="w-full px-6 py-4 rounded-2xl bg-slate-50 border border-gray-200 focus:border-primary/20 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all outline-none text-[15px] font-bold text-secondary"
+              placeholder="First and last name"
+              className="w-full px-6 py-4 rounded-2xl bg-slate-50 border border-gray-200 focus:border-primary/20 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all outline-none text-[14px] font-medium text-secondary"
             />
             {errors.fullName && <p className="text-xs text-red-500 font-bold">{errors.fullName.message}</p>}
           </div>
           <div className="space-y-2">
-            <label className="text-[11px] font-bold text-slate-500 tracking-[0.1em] uppercase">Work Email</label>
+            <label className="text-[11px] font-bold text-slate-500 tracking-[0.1em]">Work email</label>
             <input
               {...register("workEmail")}
-              className="w-full px-6 py-4 rounded-2xl bg-slate-50 border border-gray-200 focus:border-primary/20 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all outline-none text-[15px] font-bold text-secondary"
+              placeholder="name@company.com"
+              className="w-full px-6 py-4 rounded-2xl bg-slate-50 border border-gray-200 focus:border-primary/20 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all outline-none text-[14px] font-medium text-secondary"
             />
             {errors.workEmail && <p className="text-xs text-red-500 font-bold">{errors.workEmail.message}</p>}
           </div>
