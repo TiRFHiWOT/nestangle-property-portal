@@ -53,47 +53,53 @@ export function CheckInsGrid({ onRowClick, loading }: { onRowClick: (id: string)
         </button>
       </div>
 
-      <div className="px-10 pt-8 pb-4 flex items-center justify-between border-b border-slate-50">
-         <div className="flex items-center gap-6 flex-1">
-            <div className="w-32 shrink-0 text-[10px] font-black text-slate-400 uppercase tracking-widest">TIME</div>
-            <div className="flex-1 text-[10px] font-black text-slate-400 uppercase tracking-widest">RENTER NAME</div>
-         </div>
-         <div className="flex items-center gap-6">
-            <div className="hidden xl:block w-48 text-right text-[10px] font-black text-slate-400 uppercase tracking-widest">LOCATOR</div>
-            <div className="w-32 text-center text-[10px] font-black text-slate-400 uppercase tracking-widest">STATUS</div>
-            <div className="w-24 text-right text-[10px] font-black text-slate-400 uppercase tracking-widest">ACTION</div>
-         </div>
-      </div>
-
-      <div className="p-6 pt-2 space-y-3 relative z-10">
-        {checkins.map((row) => (
-          <div 
-            key={row.id}
-            onClick={() => onRowClick(row.id)}
-            className="flex items-center justify-between p-4 bg-slate-50 border border-transparent rounded-2xl cursor-pointer relative overflow-hidden"
-          >
+      <div className="overflow-x-auto no-scrollbar">
+        <div className="min-w-[700px]">
+          {/* Table Header */}
+          <div className="px-10 pt-8 pb-4 flex items-center justify-between border-b border-slate-50">
              <div className="flex items-center gap-6 flex-1">
-                <div className="w-32 shrink-0 text-[14px] font-bold text-secondary font-inter">{row.time}</div>
-                <div className="flex-1 text-[14px] font-black text-secondary uppercase font-outfit">{row.name}</div>
+                <div className="w-32 shrink-0 text-[10px] font-black text-slate-400 uppercase tracking-widest">TIME</div>
+                <div className="flex-1 text-[10px] font-black text-slate-400 uppercase tracking-widest">RENTER NAME</div>
              </div>
-
              <div className="flex items-center gap-6">
-                <div className="hidden xl:block text-right w-48">
-                   <p className="text-[11px] font-black text-secondary uppercase tracking-wider">{row.locator}</p>
-                </div>
-
-                <div className="w-32 flex justify-center">
-                  <div className={`px-4 py-2 rounded-xl border text-[10px] font-black uppercase tracking-wider shadow-sm ${row.statusColor}`}>
-                    {row.status}
-                  </div>
-                </div>
-
-                <div className="p-2 text-primary text-[13px] font-bold w-24 flex justify-end gap-1">
-                   View <ChevronRight className="w-4 h-4" />
-                </div>
+                <div className="hidden xl:block w-48 text-right text-[10px] font-black text-slate-400 uppercase tracking-widest">LOCATOR</div>
+                <div className="w-32 text-center text-[10px] font-black text-slate-400 uppercase tracking-widest">STATUS</div>
+                <div className="w-24 text-right text-[10px] font-black text-slate-400 uppercase tracking-widest">ACTION</div>
              </div>
           </div>
-        ))}
+
+          {/* Table Rows */}
+          <div className="p-6 pt-2 space-y-3 relative z-10">
+            {checkins.map((row) => (
+              <div 
+                key={row.id}
+                onClick={() => onRowClick(row.id)}
+                className="flex items-center justify-between p-4 bg-slate-50 border border-transparent rounded-2xl cursor-pointer relative overflow-hidden"
+              >
+                 <div className="flex items-center gap-6 flex-1">
+                    <div className="w-32 shrink-0 text-[14px] font-bold text-secondary font-inter">{row.time}</div>
+                    <div className="flex-1 text-[14px] font-black text-secondary uppercase font-outfit">{row.name}</div>
+                 </div>
+
+                 <div className="flex items-center gap-6">
+                    <div className="hidden xl:block text-right w-48">
+                       <p className="text-[11px] font-black text-secondary uppercase tracking-wider">{row.locator}</p>
+                    </div>
+
+                    <div className="w-32 flex justify-center">
+                      <div className={`px-4 py-2 rounded-xl border text-[10px] font-black uppercase tracking-wider shadow-sm ${row.statusColor}`}>
+                        {row.status}
+                      </div>
+                    </div>
+
+                    <div className="p-2 text-primary text-[13px] font-bold w-24 flex justify-end gap-1">
+                       View <ChevronRight className="w-4 h-4" />
+                    </div>
+                 </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="px-8 py-6 bg-slate-50 border-t border-slate-100 flex justify-center mt-auto">

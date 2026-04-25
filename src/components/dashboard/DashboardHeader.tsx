@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Bell, Settings, LogOut, Search, Command } from "lucide-react";
+import { ChevronDown, Bell, Settings, LogOut, Search, Command, Menu } from "lucide-react";
 import { Logo } from "@/components/global/Logo";
 import Link from "next/link";
 import { useState } from "react";
@@ -10,17 +10,26 @@ interface DashboardHeaderProps {
   userName: string;
   userRole: string;
   className?: string;
+  onMenuClick?: () => void;
 }
 
-export function DashboardHeader({ propertyName, userName, userRole, className = "" }: DashboardHeaderProps) {
+export function DashboardHeader({ propertyName, userName, userRole, className = "", onMenuClick }: DashboardHeaderProps) {
   const [isSearchFocused, setIsSearchFocused] = useState(false);
 
   return (
     <header className={`bg-white/80 backdrop-blur-xl border-b border-slate-200/60 sticky top-0 z-50 h-20 flex items-center ${className}`}>
-      <div className="w-full flex items-center justify-between gap-8 px-10">
+      <div className="w-full flex items-center justify-between gap-4 md:gap-8 px-6 md:px-10">
         
-        {/* Search Command Palette - technical styling */}
-        <div className={`relative w-full max-w-md transition-all duration-300 ${isSearchFocused ? "max-w-lg" : "max-w-md"}`}>
+        {/* Mobile Menu Toggle */}
+        <button 
+          onClick={onMenuClick}
+          className="xl:hidden p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-500 hover:text-primary transition-all active:scale-95 shrink-0"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
+
+        {/* Search Command Palette - hidden on mobile */}
+        <div className={`relative w-full max-w-md transition-all duration-300 hidden md:block ${isSearchFocused ? "max-w-lg" : "max-w-md"}`}>
           <div className={`
             absolute inset-0 bg-slate-100 rounded-2xl transition-all duration-300
             ${isSearchFocused ? "ring-4 ring-primary/5 bg-white border-primary/20 shadow-lg" : "border-slate-200/40 bg-slate-50"}

@@ -16,9 +16,11 @@ interface SidebarProps {
   propertyName: string;
   userName: string;
   userRole: string;
+  isOpen: boolean;
+  onClose: () => void;
 }
 
-export function Sidebar({ propertyName, userName, userRole }: SidebarProps) {
+export function Sidebar({ propertyName, userName, userRole, isOpen, onClose }: SidebarProps) {
   const pathname = usePathname();
 
   const navItems = [
@@ -43,9 +45,23 @@ export function Sidebar({ propertyName, userName, userRole }: SidebarProps) {
   ];
 
   return (
-    <aside className="fixed left-6 top-6 bottom-6 w-[280px] bg-[#0C0E28] border border-slate-800 shadow-[0_20px_50px_rgba(0,0,0,0.3)] rounded-[32px] z-[60] overflow-hidden flex flex-col font-outfit">
-      {/* Subtle Inner Glow */}
-      <div className="absolute inset-0 bg-white/[0.02] pointer-events-none" />
+    <>
+      {/* Mobile Backdrop */}
+      {isOpen && (
+        <div 
+          className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[55] xl:hidden animate-in fade-in duration-300" 
+          onClick={onClose}
+        />
+      )}
+
+      <aside className={`
+        fixed xl:left-6 xl:top-6 xl:bottom-6 w-[280px] bg-[#0C0E28] border border-slate-800 shadow-[0_20px_50px_rgba(0,0,0,0.3)] 
+        transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] z-[60] overflow-hidden flex flex-col font-outfit
+        inset-y-0 left-0 xl:rounded-[32px]
+        ${isOpen ? "translate-x-0" : "-translate-x-full xl:translate-x-0"}
+      `}>
+        {/* Subtle Inner Glow */}
+        <div className="absolute inset-0 bg-white/[0.02] pointer-events-none" />
       
       <div className="relative z-10 flex flex-col h-full">
         {/* Brand & Logo */}
@@ -114,5 +130,6 @@ export function Sidebar({ propertyName, userName, userRole }: SidebarProps) {
         </div>
       </div>
     </aside>
+    </>
   );
 }
